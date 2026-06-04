@@ -16,9 +16,11 @@ REST API для управления задачами, WebSocket-комнаты 
 app/
   main.py              # точка входа, /health
   dependencies.py      # get_current_user, require_admin, get_storage
-  schemas.py           # Pydantic-модели
+  schemas.py           # Pydantic-схемы (валидация ввода/вывода API)
   storage.py           # in-memory хранилище задач
   websocket_manager.py # RoomManager для WebSocket
+  models/
+    task.py            # доменная модель Task + enum TaskStatus
   routers/
     tasks.py           # /tasks
     users.py           # /users

@@ -1,13 +1,8 @@
-from enum import Enum
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
-
-class TaskStatus(str, Enum):
-    todo = "todo"
-    in_progress = "in_progress"
-    done = "done"
+from app.models import TaskStatus
 
 
 class TaskCreate(BaseModel):

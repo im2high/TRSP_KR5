@@ -1,34 +1,6 @@
 from typing import Optional
 
-from app.schemas import TaskStatus
-
-
-class Task:
-    def __init__(
-        self,
-        id: int,
-        title: str,
-        description: Optional[str],
-        status: TaskStatus,
-        priority: int,
-        owner_id: int,
-    ):
-        self.id = id
-        self.title = title
-        self.description = description
-        self.status = status
-        self.priority = priority
-        self.owner_id = owner_id
-
-    def to_dict(self) -> dict:
-        return {
-            "id": self.id,
-            "title": self.title,
-            "description": self.description,
-            "status": self.status,
-            "priority": self.priority,
-            "owner_id": self.owner_id,
-        }
+from app.models import Task, TaskStatus
 
 
 class Storage:
@@ -88,5 +60,4 @@ class Storage:
         return list(self._tasks.values())
 
 
-# Единый экземпляр хранилища приложения
 storage = Storage()
